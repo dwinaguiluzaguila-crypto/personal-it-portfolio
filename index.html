@@ -1,498 +1,417 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Neon Calculator</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+  <title>My IT Portfolio</title>
 
-:root {
-    --green: #00ffad;
-    --green-dark: #008f65;
-    --navy: #050b1b;
-    --panel: rgba(8, 22, 43, 0.94);
-    --blue-border: #284d7d;
-    --text: #f0f7ff;
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px 14px;
-    overflow-x: hidden;
-    color: var(--text);
-    font-family: "Segoe UI", Arial, sans-serif;
-    background:
-        radial-gradient(ellipse at 15% 80%, #003f3b 0%, transparent 35%),
-        radial-gradient(ellipse at 90% 15%, #003747 0%, transparent 35%),
-        var(--navy);
-    position: relative;
-}
-
-/* Decorative neon waves */
-body::before,
-body::after {
-    content: "";
-    position: fixed;
-    width: 120%;
-    height: 220px;
-    left: -10%;
-    border-radius: 50%;
-    transform: rotate(-13deg);
-    pointer-events: none;
-    z-index: 0;
-}
-
-body::before {
-    top: 42%;
-    border-top: 2px solid rgba(0, 255, 173, 0.75);
-    box-shadow: 0 -8px 35px rgba(0, 255, 173, 0.12);
-}
-
-body::after {
-    top: 45%;
-    border-top: 1px solid rgba(36, 116, 255, 0.35);
-}
-
-.calculator {
-    width: 100%;
-    max-width: 430px;
-    padding: 25px;
-    position: relative;
-    z-index: 1;
-    border: 1px solid #244b7b;
-    border-radius: 30px;
-    background: linear-gradient(
-        145deg,
-        rgba(8, 25, 49, 0.98),
-        rgba(3, 10, 26, 0.98)
-    );
-    box-shadow:
-        0 0 0 1px rgba(0, 255, 173, 0.06),
-        0 20px 70px rgba(0, 0, 0, 0.55),
-        inset 0 0 30px rgba(25, 95, 170, 0.08);
-}
-
-.display {
-    min-height: 145px;
-    padding: 18px 18px 12px;
-    margin-bottom: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-end;
-    overflow: hidden;
-    border: 2px solid transparent;
-    border-radius: 22px;
-    background:
-        linear-gradient(#041126, #041126) padding-box,
-        linear-gradient(120deg, #38ffe1, #00c98b, #2466ad) border-box;
-    box-shadow:
-        0 0 20px rgba(0, 255, 173, 0.12),
-        inset 0 0 25px rgba(0, 255, 173, 0.04);
-}
-
-.previous {
-    width: 100%;
-    min-height: 26px;
-    overflow: hidden;
-    color: #8ca9c7;
-    font-size: 17px;
-    text-align: right;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.current {
-    width: 100%;
-    overflow: hidden;
-    color: var(--green);
-    font-size: clamp(38px, 10vw, 54px);
-    font-weight: 700;
-    line-height: 1.3;
-    text-align: right;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    text-shadow: 0 0 20px rgba(0, 255, 173, 0.35);
-}
-
-.keys {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 11px;
-}
-
-button {
-    min-width: 0;
-    height: 67px;
-    border: 1px solid #315987;
-    border-radius: 17px;
-    color: #f0f6ff;
-    background: linear-gradient(145deg, #203957, #0b1831);
-    font-size: 24px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow:
-        0 5px 12px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    transition:
-        transform 0.12s ease,
-        border-color 0.12s ease,
-        box-shadow 0.12s ease;
-    -webkit-tap-highlight-color: transparent;
-}
-
-button:hover {
-    border-color: #42a9dc;
-    box-shadow: 0 0 17px rgba(50, 150, 255, 0.18);
-}
-
-button:active {
-    transform: scale(0.95);
-}
-
-button:focus-visible {
-    outline: 2px solid white;
-    outline-offset: 3px;
-}
-
-.utility {
-    background: linear-gradient(145deg, #344e70, #172742);
-    font-size: 19px;
-}
-
-.operator {
-    color: #e7fff6;
-    border-color: #007b59;
-    background: linear-gradient(145deg, #00885e, #003b34);
-    font-size: 30px;
-    text-shadow: 0 0 10px rgba(0, 255, 173, 0.35);
-}
-
-.operator:hover {
-    border-color: var(--green);
-    box-shadow: 0 0 20px rgba(0, 255, 173, 0.22);
-}
-
-.equals {
-    grid-column: span 2;
-    color: #03241b;
-    border-color: #65ffd0;
-    background: linear-gradient(120deg, #52ffb7, #00dc94);
-    font-size: 31px;
-    box-shadow:
-        0 0 20px rgba(0, 255, 173, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-
-.equals:hover {
-    border-color: white;
-    box-shadow: 0 0 30px rgba(0, 255, 173, 0.5);
-}
-
-.zero {
-    grid-column: span 2;
-}
-
-.back {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    margin-top: 25px;
-    padding: 10px 0 2px;
-    color: var(--green);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.back::before,
-.back::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #008f70);
-}
-
-.back::after {
-    background: linear-gradient(90deg, #008f70, transparent);
-}
-
-.back:hover {
-    color: white;
-    text-shadow: 0 0 12px var(--green);
-}
-
-@media (max-width: 360px) {
-    .calculator {
-        padding: 17px;
-        border-radius: 23px;
+  <style>
+    /* 1. Basic website settings */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
     }
 
-    button {
-        height: 59px;
-        border-radius: 13px;
-        font-size: 21px;
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1120;
+      color: #f1f5f9;
+      line-height: 1.7;
     }
 
-    .keys {
-        gap: 8px;
+    :root {
+      --green: #4ade80;
+      --panel: #111c2e;
+      --muted: #a6b2c5;
     }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    button {
-        transition: none;
+    a {
+      color: var(--green);
+      text-decoration: none;
     }
-}
-</style>
+
+    .container {
+      width: min(1080px, 90%);
+      margin: auto;
+    }
+
+    /* 2. Navigation bar */
+    header {
+      background: #0b1120;
+      border-bottom: 1px solid #263449;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #dbe4f0;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    /* 3. Introduction section */
+    section {
+      padding: 80px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .hero {
+      min-height: 450px;
+      display: flex;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-weight: bold;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      line-height: 1.15;
+      margin: 16px 0;
+    }
+
+    h1 span {
+      color: var(--green);
+    }
+
+    .intro {
+      max-width: 620px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--green);
+      color: #07120c;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-right: 12px;
+      margin-bottom: 10px;
+    }
+
+    .button:hover {
+      background: #86efac;
+    }
+
+    .secondary {
+      border: 1px solid #42516a;
+      color: #f1f5f9;
+      background: transparent;
+    }
+
+    /* 4. Section headings */
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* 5. Project cards */
+    .projects {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid #263449;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .status {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--green);
+      border: 1px solid #286344;
+      border-radius: 20px;
+      padding: 3px 10px;
+      margin-bottom: 14px;
+    }
+
+    /* 6. Skills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      background: var(--panel);
+      border: 1px solid #2c4055;
+      border-radius: 7px;
+      padding: 10px 15px;
+    }
+
+    /* 7. Education and contact */
+    .info-box {
+      background: var(--panel);
+      border: 1px solid #263449;
+      padding: 24px;
+      border-radius: 12px;
+    }
+
+    .info-box p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 8. Footer */
+    footer {
+      border-top: 1px solid #263449;
+      text-align: center;
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* 9. Mobile layout */
+    @media (max-width: 650px) {
+      nav {
+        padding: 16px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        gap: 12px 18px;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .hero {
+        min-height: 380px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<main class="calculator" aria-label="Calculator">
+  <!-- Navigation -->
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">My<span>Portfolio.</span></a>
 
-    <section class="display" aria-label="Calculator display">
-        <div class="previous" id="previous" aria-live="polite"></div>
-        <output class="current" id="current" aria-live="assertive">0</output>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Introduction -->
+    <section id="home" class="hero">
+      <div class="container">
+        <p class="eyebrow">BSIT STUDENT · ASPIRING IT PROFESSIONAL</p>
+
+        <h1>Hello, I'm<br>
+          <span>Dwin Aguiluz Aguila</span>
+        </h1>
+
+        <p class="intro">
+          I'm an Information Technology student learning how to
+          build websites and useful software. This portfolio
+          documents my learning journey, technical skills, and
+          projects that I develop along the way.
+        </p>
+
+        <a href="#projects" class="button">Explore My Projects</a>
+        <a href="#contact" class="button secondary">Contact Me</a>
+      </div>
     </section>
 
-    <section class="keys" id="keys" aria-label="Calculator keys">
-        <button class="utility" data-action="clear">AC</button>
-        <button class="utility" data-action="delete">DEL</button>
-        <button class="utility" data-action="percent">%</button>
-        <button class="operator" data-operator="/">÷</button>
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">My Projects</h2>
 
-        <button data-number="7">7</button>
-        <button data-number="8">8</button>
-        <button data-number="9">9</button>
-        <button class="operator" data-operator="*">×</button>
+        <p class="section-description">
+          A collection of projects I am building to improve
+          my IT and programming skills.
+        </p>
 
-        <button data-number="4">4</button>
-        <button data-number="5">5</button>
-        <button data-number="6">6</button>
-        <button class="operator" data-operator="-">−</button>
+        <div class="projects">
 
-        <button data-number="1">1</button>
-        <button data-number="2">2</button>
-        <button data-number="3">3</button>
-        <button class="operator" data-operator="+">+</button>
+          <article class="card">
+            <span class="status">In Progress</span>
+            <h3>Personal IT Portfolio</h3>
+            <p>
+              <strong>Goal:</strong> Create a website to present
+              my skills, learning progress, and future projects.
+            </p>
+            <p><strong>Tech stack:</strong> HTML and CSS</p>
+            <p><strong>My role:</strong> Design and development</p>
+            <a href="#home">View this website ↑</a>
+          </article>
 
-        <button class="zero" data-number="0">0</button>
-        <button data-action="decimal">.</button>
-        <button class="equals" data-action="equals">=</button>
+          
+          <article class="card">
+            <span class="status">Completed — Beginner Project</span>
+            <h3>Student Task Tracker</h3>
+            <p>
+                A task management web app that helps students organize
+                schoolwork and track their progress.
+            </p>
+            <p><strong>Technologies:</strong> HTML, CSS, JavaScript</p>
+            <p>
+                <strong>Features:</strong> Add tasks, mark tasks complete,
+                filter tasks, delete tasks, and save tasks in the browser.
+            </p>
+            <p><strong>My role:</strong> Designed and developed the app.</p>
+            <a href="student-task-tracker/index.html" class="button">
+                Open Live Project
+            </a>
+          </article>
+
+
+          <article class="card">
+            <span class="status">Planned</span>
+            <h3>Simple Calculator</h3>
+            <p>
+              <strong>Goal:</strong> Create a calculator that
+              performs basic mathematical operations.
+            </p>
+            <p><strong>Planned stack:</strong> HTML, CSS, JavaScript</p>
+            <p><strong>My role:</strong> To be developed</p>
+            <a href="simple-calculator/index.html" class="button">
+                Open Live Project
+            </a>
+          </article>
+
+        </div>
+      </div>
     </section>
 
-    <a class="back" href="../index.html">
-        <span aria-hidden="true">←</span>
-        Back to Portfolio
-    </a>
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
 
-</main>
+        <p class="section-description">
+          Technologies I am learning and practising.
+        </p>
 
-<script>
-const currentDisplay = document.getElementById("current");
-const previousDisplay = document.getElementById("previous");
-const keys = document.getElementById("keys");
+        <div class="skills">
+          <span class="skill">HTML — Learning</span>
+          <span class="skill">CSS — Learning</span>
+          <span class="skill">JavaScript — Planned</span>
+          <span class="skill">Visual Studio Code</span>
+          <span class="skill">GitHub — Learning</span>
+        </div>
+      </div>
+    </section>
 
-let current = "0";
-let previous = null;
-let operator = null;
-let replaceCurrent = false;
-let expressionText = "";
+    <!-- Education -->
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education & Credentials</h2>
 
-function render() {
-    currentDisplay.textContent = current;
-    previousDisplay.textContent = expressionText;
-}
+        <div class="info-box">
+          <h3>Bachelor of Science in Information Technology</h3>
+          <p>Cavite State University Bacoor</p>
+          <p>
+            Relevant coursework, certificates, and academic
+            activities will be added as I progress.
+          </p>
+        </div>
+      </div>
+    </section>
 
-function formatNumber(number) {
-    if (!Number.isFinite(number)) return "Error";
-    return String(Number(number.toPrecision(11)));
-}
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Let's Connect</h2>
 
-function reset() {
-    current = "0";
-    previous = null;
-    operator = null;
-    replaceCurrent = false;
-    expressionText = "";
-    render();
-}
+        <div class="info-box">
+          <p>
+            I'm learning, building projects, and growing my
+            skills in Information Technology.
+          </p>
 
-function inputNumber(number) {
-    if (current === "Error") reset();
+          <p>
+            Email:
+            <a href="mailto:dwinaguiluz.aguila@cvsu.edu.ph">
+              dwinaguiluz.aguila@cvsu.edu.ph
+            </a>
+          </p>
 
-    if (replaceCurrent) {
-        current = number;
-        replaceCurrent = false;
-    } else if (current.length < 15) {
-        current = current === "0" ? number : current + number;
-    }
+          <p>
+            GitHub:
+            <a href="https://github.com/dwinaguiluzaguila-crypto"
+               target="_blank" rel="noopener noreferrer">
+              Visit my GitHub profile
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
 
-    render();
-}
+  </main>
 
-function inputDecimal() {
-    if (current === "Error") reset();
-
-    if (replaceCurrent) {
-        current = "0.";
-        replaceCurrent = false;
-    } else if (!current.includes(".")) {
-        current += ".";
-    }
-
-    render();
-}
-
-function calculate(a, b, op) {
-    switch (op) {
-        case "+": return a + b;
-        case "-": return a - b;
-        case "*": return a * b;
-        case "/": return b === 0 ? null : a / b;
-        default: return b;
-    }
-}
-
-function chooseOperator(nextOperator) {
-    if (current === "Error") reset();
-
-    const value = Number(current);
-
-    if (operator && !replaceCurrent) {
-        const result = calculate(previous, value, operator);
-
-        if (result === null) {
-            current = "Error";
-            previous = null;
-            operator = null;
-            replaceCurrent = true;
-            expressionText = "Cannot divide by zero";
-            render();
-            return;
-        }
-
-        current = formatNumber(result);
-    }
-
-    previous = Number(current);
-    operator = nextOperator;
-
-    const symbols = { "+": "+", "-": "−", "*": "×", "/": "÷" };
-    expressionText = current + " " + symbols[nextOperator];
-    replaceCurrent = true;
-
-    render();
-}
-
-function equals() {
-    if (operator === null || replaceCurrent || current === "Error") return;
-
-    const a = previous;
-    const b = Number(current);
-    const op = operator;
-    const symbols = { "+": "+", "-": "−", "*": "×", "/": "÷" };
-    const result = calculate(a, b, op);
-
-    expressionText = a + " " + symbols[op] + " " + b + " =";
-    current = result === null ? "Error" : formatNumber(result);
-
-    previous = null;
-    operator = null;
-    replaceCurrent = true;
-
-    if (result === null) {
-        expressionText = "Cannot divide by zero";
-    }
-
-    render();
-}
-
-function percent() {
-    if (current === "Error") return;
-
-    current = formatNumber(Number(current) / 100);
-    replaceCurrent = false;
-    render();
-}
-
-function deleteLast() {
-    if (current === "Error" || replaceCurrent) {
-        current = "0";
-        replaceCurrent = false;
-    } else {
-        current = current.length > 1 ? current.slice(0, -1) : "0";
-
-        if (current === "-") current = "0";
-    }
-
-    render();
-}
-
-function handleAction(action) {
-    switch (action) {
-        case "clear":
-            reset();
-            break;
-        case "delete":
-            deleteLast();
-            break;
-        case "decimal":
-            inputDecimal();
-            break;
-        case "percent":
-            percent();
-            break;
-        case "equals":
-            equals();
-            break;
-    }
-}
-
-keys.addEventListener("click", event => {
-    const button = event.target.closest("button");
-    if (!button) return;
-
-    if (button.dataset.number !== undefined) {
-        inputNumber(button.dataset.number);
-    } else if (button.dataset.operator) {
-        chooseOperator(button.dataset.operator);
-    } else if (button.dataset.action) {
-        handleAction(button.dataset.action);
-    }
-});
-
-document.addEventListener("keydown", event => {
-    if (/^[0-9]$/.test(event.key)) {
-        inputNumber(event.key);
-    } else if (["+", "-", "*", "/"].includes(event.key)) {
-        chooseOperator(event.key);
-    } else if (event.key === ".") {
-        inputDecimal();
-    } else if (event.key === "%") {
-        percent();
-    } else if (event.key === "Enter" || event.key === "=") {
-        event.preventDefault();
-        equals();
-    } else if (event.key === "Backspace") {
-        deleteLast();
-    } else if (event.key === "Escape") {
-        reset();
-    }
-});
-</script>
+  <footer>
+    <div class="container">
+      <p>© 2026 Dwin Aguiluz Aguila · Built with HTML and CSS</p>
+    </div>
+  </footer>
 
 </body>
 </html>
-
