@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Task Tracker</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1120;
+      color: #f1f5f9;
+      min-height: 100vh;
+      padding: 35px 16px;
+      line-height: 1.6;
+    }
+
+    .app {
+      width: min(650px, 100%);
+      margin: auto;
+    }
+
+    .back {
+      color: #4ade80;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow {
+      color: #4ade80;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin: 8px 0;
+    }
+
+    .subtitle {
+      color: #a6b2c5;
+      margin-bottom: 25px;
+    }
+
+    .panel {
+      background: #111c2e;
+      border: 1px solid #263449;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+    }
+
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #42516a;
+      background: #0b1120;
+      color: white;
+      font-size: 1rem;
+    }
+
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 11px 15px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .add-btn {
+      background: #4ade80;
+      color: #07120c;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: #202d40;
+      color: #e2e8f0;
+    }
+
+    .filter-btn.active {
+      background: #4ade80;
+      color: #07120c;
+    }
+
+    .task-list {
+      list-style: none;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid #263449;
+    }
+
+    .task:last-child {
+      border-bottom: 0;
+    }
+
+    .task input {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      accent-color: #4ade80;
+    }
+
+    .task-name {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    .task.done .task-name {
+      text-decoration: line-through;
+      color: #8290a5;
+    }
+
+    .delete-btn {
+      background: #39202a;
+      color: #fda4af;
+    }
+
+    .empty {
+      color: #a6b2c5;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: #a6b2c5;
+      font-size: 0.9rem;
+      margin-top: 15px;
+    }
+
+    .clear-btn {
+      margin-top: 15px;
+      background: transparent;
+      border: 1px solid #42516a;
+      color: #f1f5f9;
+    }
+
+    footer {
+      color: #8290a5;
+      text-align: center;
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 450px) {
+      form {
+        flex-direction: column;
+      }
+
+      .add-btn {
+        width: 100%;
+      }
+
+      .task {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <a class="back" href="../index.html">← Back to Portfolio</a>
+
+    <p class="eyebrow">Student Productivity</p>
+    <h1>My Task Tracker<span style="color:#4ade80">.</span></h1>
+    <p class="subtitle">
+      Organize your schoolwork, one task at a time.
+    </p>
+
+    <section class="panel">
+      <h2 style="margin-bottom:15px">Add a new task</h2>
+
+      <form id="task-form">
+        <input
+          id="task-input"
+          type="text"
+          placeholder="e.g. Finish my programming assignment"
+          maxlength="150"
+          aria-label="New task"
+          required
+        >
+        <button class="add-btn" type="submit">+ Add Task</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-bottom:15px">My Tasks</h2>
+
+      <div class="filters" aria-label="Filter tasks">
+        <button class="filter-btn active" data-filter="all">
+          All
+        </button>
+        <button class="filter-btn" data-filter="pending">
+          Pending
+        </button>
+        <button class="filter-btn" data-filter="completed">
+          Completed
+        </button>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-message" class="empty">
+        No tasks yet. Add your first task above!
+      </p>
+
+      <div class="summary">
+        <span id="total-count">Total: 0</span>
+        <span id="pending-count">Pending: 0</span>
+        <span id="completed-count">Completed: 0</span>
+      </div>
+
+      <button id="clear-completed" class="clear-btn" type="button">
+        Clear Completed Tasks
+      </button>
+    </section>
+
+    <footer>
+      Built by a beginner developer using HTML, CSS, and JavaScript.
+    </footer>
+  </main>
+
+  <script>
+    const form = document.querySelector("#task-form");
+    const input = document.querySelector("#task-input");
+    const taskList = document.querySelector("#task-list");
+    const emptyMessage = document.querySelector("#empty-message");
+
+    const totalCount = document.querySelector("#total-count");
+    const pendingCount = document.querySelector("#pending-count");
+    const completedCount = document.querySelector("#completed-count");
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const clearCompletedButton =
+      document.querySelector("#clear-completed");
+
+    let tasks = [];
+    let currentFilter = "all";
+
+    // Load saved tasks from this browser, if available.
+    try {
+      const savedTasks = localStorage.getItem("studentTasks");
+      const parsedTasks = savedTasks ? JSON.parse(savedTasks) : [];
+
+      if (Array.isArray(parsedTasks)) {
+        tasks = parsedTasks.filter(task =>
+          task &&
+          typeof task.id === "string" &&
+          typeof task.name === "string" &&
+          typeof task.completed === "boolean"
+        );
+      }
+    } catch (error) {
+      console.warn("Could not load saved tasks.", error);
+    }
+
+    function saveTasks() {
+      try {
+        localStorage.setItem("studentTasks", JSON.stringify(tasks));
+      } catch (error) {
+        console.warn("Could not save tasks.", error);
+      }
+    }
+
+    function renderTasks() {
+      taskList.replaceChildren();
+
+      const visibleTasks = tasks.filter(task => {
+        if (currentFilter === "pending") {
+          return !task.completed;
+        }
+
+        if (currentFilter === "completed") {
+          return task.completed;
+        }
+
+        return true;
+      });
+
+      visibleTasks.forEach(task => {
+        const item = document.createElement("li");
+        item.className = task.completed ? "task done" : "task";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+        checkbox.setAttribute(
+          "aria-label",
+          "Mark " + task.name + " as completed"
+        );
+
+        checkbox.addEventListener("change", () => {
+          task.completed = checkbox.checked;
+          saveTasks();
+          renderTasks();
+        });
+
+        const name = document.createElement("span");
+        name.className = "task-name";
+        name.textContent = task.name;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-btn";
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.setAttribute(
+          "aria-label",
+          "Delete " + task.name
+        );
+
+        deleteButton.addEventListener("click", () => {
+          tasks = tasks.filter(t => t.id !== task.id);
+          saveTasks();
+          renderTasks();
+        });
+
+        item.append(checkbox, name, deleteButton);
+        taskList.append(item);
+      });
+
+      const completed = tasks.filter(t => t.completed).length;
+      const pending = tasks.length - completed;
+
+      totalCount.textContent = "Total: " + tasks.length;
+      pendingCount.textContent = "Pending: " + pending;
+      completedCount.textContent = "Completed: " + completed;
+
+      emptyMessage.hidden = visibleTasks.length > 0;
+
+      if (visibleTasks.length === 0) {
+        emptyMessage.textContent = tasks.length === 0
+          ? "No tasks yet. Add your first task above!"
+          : "No tasks match this filter.";
+      }
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const name = input.value.trim();
+
+      if (!name) {
+        input.focus();
+        return;
+      }
+
+      tasks.push({
+        id: crypto.randomUUID(),
+        name: name,
+        completed: false
+      });
+
+      saveTasks();
+      input.value = "";
+      currentFilter = "all";
+      updateFilters();
+      renderTasks();
+      input.focus();
+    });
+
+    function updateFilters() {
+      filterButtons.forEach(button => {
+        const selected = button.dataset.filter === currentFilter;
+
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+        updateFilters();
+        renderTasks();
+      });
+    });
+
+    clearCompletedButton.addEventListener("click", () => {
+      tasks = tasks.filter(task => !task.completed);
+      saveTasks();
+      renderTasks();
+    });
+
+    updateFilters();
+    renderTasks();
+  </script>
+</body>
+</html>
