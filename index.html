@@ -1,421 +1,414 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Task Tracker</title>
+
+  <title>My IT Portfolio</title>
 
   <style>
+    /* 1. Basic website settings */
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
     }
 
     body {
       font-family: Arial, sans-serif;
       background: #0b1120;
       color: #f1f5f9;
-      min-height: 100vh;
-      padding: 35px 16px;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
-    .app {
-      width: min(650px, 100%);
+    :root {
+      --green: #4ade80;
+      --panel: #111c2e;
+      --muted: #a6b2c5;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, 90%);
       margin: auto;
     }
 
-    .back {
-      color: #4ade80;
-      text-decoration: none;
-      display: inline-block;
-      margin-bottom: 25px;
+    /* 2. Navigation bar */
+    header {
+      background: #0b1120;
+      border-bottom: 1px solid #263449;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #dbe4f0;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    /* 3. Introduction section */
+    section {
+      padding: 80px 0;
+      scroll-margin-top: 75px;
+    }
+
+    .hero {
+      min-height: 450px;
+      display: flex;
+      align-items: center;
     }
 
     .eyebrow {
-      color: #4ade80;
-      text-transform: uppercase;
+      color: var(--green);
+      font-weight: bold;
       letter-spacing: 2px;
       font-size: 0.8rem;
-      font-weight: bold;
     }
 
     h1 {
-      font-size: clamp(2rem, 6vw, 3rem);
-      margin: 8px 0;
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      line-height: 1.15;
+      margin: 16px 0;
     }
 
-    .subtitle {
-      color: #a6b2c5;
-      margin-bottom: 25px;
+    h1 span {
+      color: var(--green);
     }
 
-    .panel {
-      background: #111c2e;
-      border: 1px solid #263449;
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 20px;
+    .intro {
+      max-width: 620px;
+      color: var(--muted);
+      margin-bottom: 24px;
     }
 
-    form {
-      display: flex;
-      gap: 10px;
-    }
-
-    input {
-      min-width: 0;
-      flex: 1;
-      padding: 12px;
+    .button {
+      display: inline-block;
+      background: var(--green);
+      color: #07120c;
+      padding: 11px 20px;
       border-radius: 6px;
-      border: 1px solid #42516a;
-      background: #0b1120;
-      color: white;
-      font-size: 1rem;
-    }
-
-    button {
-      border: 0;
-      border-radius: 6px;
-      padding: 11px 15px;
-      cursor: pointer;
       font-weight: bold;
-      font-size: 0.9rem;
+      margin-right: 12px;
+      margin-bottom: 10px;
     }
 
-    .add-btn {
-      background: #4ade80;
-      color: #07120c;
+    .button:hover {
+      background: #86efac;
     }
 
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .filter-btn {
-      background: #202d40;
-      color: #e2e8f0;
-    }
-
-    .filter-btn.active {
-      background: #4ade80;
-      color: #07120c;
-    }
-
-    .task-list {
-      list-style: none;
-    }
-
-    .task {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 0;
-      border-bottom: 1px solid #263449;
-    }
-
-    .task:last-child {
-      border-bottom: 0;
-    }
-
-    .task input {
-      flex: 0 0 auto;
-      width: 18px;
-      height: 18px;
-      accent-color: #4ade80;
-    }
-
-    .task-name {
-      flex: 1;
-      overflow-wrap: anywhere;
-    }
-
-    .task.done .task-name {
-      text-decoration: line-through;
-      color: #8290a5;
-    }
-
-    .delete-btn {
-      background: #39202a;
-      color: #fda4af;
-    }
-
-    .empty {
-      color: #a6b2c5;
-      text-align: center;
-      padding: 20px 0;
-    }
-
-    .summary {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      color: #a6b2c5;
-      font-size: 0.9rem;
-      margin-top: 15px;
-    }
-
-    .clear-btn {
-      margin-top: 15px;
-      background: transparent;
+    .secondary {
       border: 1px solid #42516a;
       color: #f1f5f9;
+      background: transparent;
     }
 
+    /* 4. Section headings */
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    /* 5. Project cards */
+    .projects {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid #263449;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .status {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--green);
+      border: 1px solid #286344;
+      border-radius: 20px;
+      padding: 3px 10px;
+      margin-bottom: 14px;
+    }
+
+    /* 6. Skills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      background: var(--panel);
+      border: 1px solid #2c4055;
+      border-radius: 7px;
+      padding: 10px 15px;
+    }
+
+    /* 7. Education and contact */
+    .info-box {
+      background: var(--panel);
+      border: 1px solid #263449;
+      padding: 24px;
+      border-radius: 12px;
+    }
+
+    .info-box p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* 8. Footer */
     footer {
-      color: #8290a5;
+      border-top: 1px solid #263449;
       text-align: center;
-      font-size: 0.85rem;
-      margin-top: 24px;
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
-    @media (max-width: 450px) {
-      form {
+    /* 9. Mobile layout */
+    @media (max-width: 650px) {
+      nav {
+        padding: 16px 0;
+        align-items: flex-start;
         flex-direction: column;
       }
 
-      .add-btn {
-        width: 100%;
+      .nav-links {
+        gap: 12px 18px;
       }
 
-      .task {
-        flex-wrap: wrap;
+      section {
+        padding: 55px 0;
+      }
+
+      .hero {
+        min-height: 380px;
       }
     }
   </style>
 </head>
 
 <body>
-  <main class="app">
-    <a class="back" href="../index.html">← Back to Portfolio</a>
 
-    <p class="eyebrow">Student Productivity</p>
-    <h1>My Task Tracker<span style="color:#4ade80">.</span></h1>
-    <p class="subtitle">
-      Organize your schoolwork, one task at a time.
-    </p>
+  <!-- Navigation -->
+  <header>
+    <nav class="container">
+      <a href="#home" class="logo">My<span>Portfolio.</span></a>
 
-    <section class="panel">
-      <h2 style="margin-bottom:15px">Add a new task</h2>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
 
-      <form id="task-form">
-        <input
-          id="task-input"
-          type="text"
-          placeholder="e.g. Finish my programming assignment"
-          maxlength="150"
-          aria-label="New task"
-          required
-        >
-        <button class="add-btn" type="submit">+ Add Task</button>
-      </form>
+  <main>
+
+    <!-- Introduction -->
+    <section id="home" class="hero">
+      <div class="container">
+        <p class="eyebrow">BSIT STUDENT · ASPIRING IT PROFESSIONAL</p>
+
+        <h1>Hello, I'm<br>
+          <span>Dwin Aguiluz Aguila</span>
+        </h1>
+
+        <p class="intro">
+          I'm an Information Technology student learning how to
+          build websites and useful software. This portfolio
+          documents my learning journey, technical skills, and
+          projects that I develop along the way.
+        </p>
+
+        <a href="#projects" class="button">Explore My Projects</a>
+        <a href="#contact" class="button secondary">Contact Me</a>
+      </div>
     </section>
 
-    <section class="panel">
-      <h2 style="margin-bottom:15px">My Tasks</h2>
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">My Projects</h2>
 
-      <div class="filters" aria-label="Filter tasks">
-        <button class="filter-btn active" data-filter="all">
-          All
-        </button>
-        <button class="filter-btn" data-filter="pending">
-          Pending
-        </button>
-        <button class="filter-btn" data-filter="completed">
-          Completed
-        </button>
+        <p class="section-description">
+          A collection of projects I am building to improve
+          my IT and programming skills.
+        </p>
+
+        <div class="projects">
+
+          <article class="card">
+            <span class="status">In Progress</span>
+            <h3>Personal IT Portfolio</h3>
+            <p>
+              <strong>Goal:</strong> Create a website to present
+              my skills, learning progress, and future projects.
+            </p>
+            <p><strong>Tech stack:</strong> HTML and CSS</p>
+            <p><strong>My role:</strong> Design and development</p>
+            <a href="#home">View this website ↑</a>
+          </article>
+
+          
+          <article class="card">
+            <span class="status">Completed — Beginner Project</span>
+            <h3>Student Task Tracker</h3>
+            <p>
+                A task management web app that helps students organize
+                schoolwork and track their progress.
+            </p>
+            <p><strong>Technologies:</strong> HTML, CSS, JavaScript</p>
+            <p>
+                <strong>Features:</strong> Add tasks, mark tasks complete,
+                filter tasks, delete tasks, and save tasks in the browser.
+            </p>
+            <p><strong>My role:</strong> Designed and developed the app.</p>
+            <a href="student-task-tracker/index.html" class="button">
+                Open Live Project
+            </a>
+          </article>
+
+
+          <article class="card">
+            <span class="status">Planned</span>
+            <h3>Simple Calculator</h3>
+            <p>
+              <strong>Goal:</strong> Create a calculator that
+              performs basic mathematical operations.
+            </p>
+            <p><strong>Planned stack:</strong> HTML, CSS, JavaScript</p>
+            <p><strong>My role:</strong> To be developed</p>
+          </article>
+
+        </div>
       </div>
-
-      <ul id="task-list" class="task-list"></ul>
-      <p id="empty-message" class="empty">
-        No tasks yet. Add your first task above!
-      </p>
-
-      <div class="summary">
-        <span id="total-count">Total: 0</span>
-        <span id="pending-count">Pending: 0</span>
-        <span id="completed-count">Completed: 0</span>
-      </div>
-
-      <button id="clear-completed" class="clear-btn" type="button">
-        Clear Completed Tasks
-      </button>
     </section>
 
-    <footer>
-      Built by a beginner developer using HTML, CSS, and JavaScript.
-    </footer>
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+
+        <p class="section-description">
+          Technologies I am learning and practising.
+        </p>
+
+        <div class="skills">
+          <span class="skill">HTML — Learning</span>
+          <span class="skill">CSS — Learning</span>
+          <span class="skill">JavaScript — Planned</span>
+          <span class="skill">Visual Studio Code</span>
+          <span class="skill">GitHub — Learning</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education & Credentials</h2>
+
+        <div class="info-box">
+          <h3>Bachelor of Science in Information Technology</h3>
+          <p>Cavite State University Bacoor</p>
+          <p>
+            Relevant coursework, certificates, and academic
+            activities will be added as I progress.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Let's Connect</h2>
+
+        <div class="info-box">
+          <p>
+            I'm learning, building projects, and growing my
+            skills in Information Technology.
+          </p>
+
+          <p>
+            Email:
+            <a href="mailto:dwinaguiluz.aguila@cvsu.edu.ph">
+              dwinaguiluz.aguila@cvsu.edu.ph
+            </a>
+          </p>
+
+          <p>
+            GitHub:
+            <a href="https://github.com/dwinaguiluzaguila-crypto"
+               target="_blank" rel="noopener noreferrer">
+              Visit my GitHub profile
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <script>
-    const form = document.querySelector("#task-form");
-    const input = document.querySelector("#task-input");
-    const taskList = document.querySelector("#task-list");
-    const emptyMessage = document.querySelector("#empty-message");
+  <footer>
+    <div class="container">
+      <p>© 2026 Dwin Aguiluz Aguila · Built with HTML and CSS</p>
+    </div>
+  </footer>
 
-    const totalCount = document.querySelector("#total-count");
-    const pendingCount = document.querySelector("#pending-count");
-    const completedCount = document.querySelector("#completed-count");
-
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const clearCompletedButton =
-      document.querySelector("#clear-completed");
-
-    let tasks = [];
-    let currentFilter = "all";
-
-    // Load saved tasks from this browser, if available.
-    try {
-      const savedTasks = localStorage.getItem("studentTasks");
-      const parsedTasks = savedTasks ? JSON.parse(savedTasks) : [];
-
-      if (Array.isArray(parsedTasks)) {
-        tasks = parsedTasks.filter(task =>
-          task &&
-          typeof task.id === "string" &&
-          typeof task.name === "string" &&
-          typeof task.completed === "boolean"
-        );
-      }
-    } catch (error) {
-      console.warn("Could not load saved tasks.", error);
-    }
-
-    function saveTasks() {
-      try {
-        localStorage.setItem("studentTasks", JSON.stringify(tasks));
-      } catch (error) {
-        console.warn("Could not save tasks.", error);
-      }
-    }
-
-    function renderTasks() {
-      taskList.replaceChildren();
-
-      const visibleTasks = tasks.filter(task => {
-        if (currentFilter === "pending") {
-          return !task.completed;
-        }
-
-        if (currentFilter === "completed") {
-          return task.completed;
-        }
-
-        return true;
-      });
-
-      visibleTasks.forEach(task => {
-        const item = document.createElement("li");
-        item.className = task.completed ? "task done" : "task";
-
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = task.completed;
-        checkbox.setAttribute(
-          "aria-label",
-          "Mark " + task.name + " as completed"
-        );
-
-        checkbox.addEventListener("change", () => {
-          task.completed = checkbox.checked;
-          saveTasks();
-          renderTasks();
-        });
-
-        const name = document.createElement("span");
-        name.className = "task-name";
-        name.textContent = task.name;
-
-        const deleteButton = document.createElement("button");
-        deleteButton.className = "delete-btn";
-        deleteButton.type = "button";
-        deleteButton.textContent = "Delete";
-        deleteButton.setAttribute(
-          "aria-label",
-          "Delete " + task.name
-        );
-
-        deleteButton.addEventListener("click", () => {
-          tasks = tasks.filter(t => t.id !== task.id);
-          saveTasks();
-          renderTasks();
-        });
-
-        item.append(checkbox, name, deleteButton);
-        taskList.append(item);
-      });
-
-      const completed = tasks.filter(t => t.completed).length;
-      const pending = tasks.length - completed;
-
-      totalCount.textContent = "Total: " + tasks.length;
-      pendingCount.textContent = "Pending: " + pending;
-      completedCount.textContent = "Completed: " + completed;
-
-      emptyMessage.hidden = visibleTasks.length > 0;
-
-      if (visibleTasks.length === 0) {
-        emptyMessage.textContent = tasks.length === 0
-          ? "No tasks yet. Add your first task above!"
-          : "No tasks match this filter.";
-      }
-    }
-
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-
-      const name = input.value.trim();
-
-      if (!name) {
-        input.focus();
-        return;
-      }
-
-      tasks.push({
-        id: crypto.randomUUID(),
-        name: name,
-        completed: false
-      });
-
-      saveTasks();
-      input.value = "";
-      currentFilter = "all";
-      updateFilters();
-      renderTasks();
-      input.focus();
-    });
-
-    function updateFilters() {
-      filterButtons.forEach(button => {
-        const selected = button.dataset.filter === currentFilter;
-
-        button.classList.toggle("active", selected);
-        button.setAttribute("aria-pressed", String(selected));
-      });
-    }
-
-    filterButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        currentFilter = button.dataset.filter;
-        updateFilters();
-        renderTasks();
-      });
-    });
-
-    clearCompletedButton.addEventListener("click", () => {
-      tasks = tasks.filter(task => !task.completed);
-      saveTasks();
-      renderTasks();
-    });
-
-    updateFilters();
-    renderTasks();
-  </script>
 </body>
 </html>
