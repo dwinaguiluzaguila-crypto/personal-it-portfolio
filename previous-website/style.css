@@ -156,6 +156,8 @@ button:hover{
     margin: 0;
 }
 
+
+
 html,
 body {
     margin: 0 !important;
@@ -217,6 +219,158 @@ body {
     background-color: #39ff14 !important;
     color: #000000 !important;
 }
+
+
+/* MOBILE RESPONSIVE DESIGN */
+@media screen and (max-width: 600px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    h1 {
+        font-size: 30px;
+        line-height: 1.3;
+    }
+
+    h2 {
+        font-size: 25px;
+        line-height: 1.3;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    #hero {
+        width: 100%;
+        height: 65vh;
+        min-height: 380px;
+        box-sizing: border-box;
+        padding: 20px;
+        background-position: center;
+        background-size: cover;
+    }
+
+    .portfolio-bar {
+        width: 100%;
+        padding: 10px 12px;
+        box-sizing: border-box;
+    }
+
+    .back-to-portfolio {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+}
+
+/* HOMEPAGE MOBILE LAYOUT IMPROVEMENTS */
+@media screen and (max-width: 600px) {
+
+    /* Prevent sideways scrolling */
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    /* Make navigation fit smaller screens */
+    #header {
+        padding: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    #navbar {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    #navbar li {
+        padding: 4px 6px;
+    }
+
+    #navbar li a {
+        font-size: 14px;
+    }
+
+    #navbar li a.active::after,
+    #navbar li a:hover::after {
+        left: 6px;
+        width: calc(100% - 12px);
+    }
+
+    /* Improve homepage hero text and background */
+    #hero {
+        width: 100%;
+        min-height: 420px;
+        height: auto;
+        padding: 32px 18px;
+        background-position: center;
+        background-size: cover;
+        align-items: center;
+        text-align: center;
+    }
+
+    #hero h1 {
+        font-size: 30px;
+        line-height: 1.3;
+        max-width: 100%;
+    }
+
+    #hero h2 {
+        font-size: 24px;
+        line-height: 1.4;
+    }
+
+    #hero h4 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    #hero p {
+        font-size: 16px;
+        line-height: 1.6;
+        max-width: 100%;
+    }
+
+    /* Make buttons usable on a phone */
+    #hero button {
+        width: auto;
+        max-width: 100%;
+        min-height: 44px;
+        height: auto;
+        padding: 12px 24px;
+        font-size: 16px;
+    }
+
+    /* Keep footer text readable */
+    .copyright {
+        padding: 15px 12px;
+    }
+
+    .copyright p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+
+
 
 
 
