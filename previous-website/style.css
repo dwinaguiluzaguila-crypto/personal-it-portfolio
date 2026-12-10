@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Spartan:wght!@100;200;300;400;500;600;700;800;900&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Spartan', sans-serif;
+}
+
+h1 {
+    font-size: 50px;
+    line-height: 64px;
+    color: #222;
+}
+
+h4 {
+    font-size: 20px;
+    color: #222;
+}
+
+h6 {
+    font-weight: 700;
+    font-size: 12px;
+}
+
+p {
+    font-size: 16px;
+    color: #000000;
+    margin: 15px 0 20px 0;
+}
+
+.section-p1 {
+    padding: 40px 0;
+}
+
+.section-m1 {
+    margin: 40px 0;
+}
+
+body {
+    width: 100%;
+}
+
+/* Header */
+
+#header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 80px;
+    background-color: rgb(0, 0, 0);
+    box-shadow: 0 5px 15px rgba(105, 34, 34, 0.06);
+    z-index: 999;
+    position: sticky;
+    top: 0;
+    left: 0;
+}
+
+#navbar{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+    
+#navbar li{
+    list-style: none;
+    padding: 0 20px;
+    position: relative;
+}
+
+#navbar li a{
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 700;
+    color: #ff8800;
+    transition: 0.4s ease;
+}
+
+#navbar li a:hover,
+#navbar li a.active{
+    color: #fffdfd;
+}
+
+#navbar li a.active::after,
+#navbar li a:hover::after {
+    content: "";
+    width: 63%;
+    height: 2px;
+    background-color: #fffdfd;
+    position: absolute;
+    bottom: -3px;
+    left: 20px;
+}
+
+/* HOME PAGE */
+#hero {
+    background-image: url("img/pichome.png/a8bf9830-836d-4a7b-a992-16a714e2b884.png");
+    background-size: cover;
+    height: 90vh;
+    width: 100%;
+    background-repeat: no-repeat;
+    padding: 20px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+#hero h4{
+    padding-bottom: 15px;
+    color: #ffffff;
+    align-self: center;
+}
+
+#hero h1{
+    color: #ffffff;
+     align-self: center;
+}
+
+#hero h2{
+    color: #ffffff;
+     align-self: center;
+}
+
+p{
+    color: #ffffff;
+     align-self: center;
+}
+
+button{
+    align-self: center;
+    width: 10%;
+    height: 5%;
+
+    background-color: #ff8800;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #000000;
+}
+
+.copyright{
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    width: 100%;
+}
+
+.copyright p{
+    margin: 0;
+}
+
+
+
+
+
+
+
+
+

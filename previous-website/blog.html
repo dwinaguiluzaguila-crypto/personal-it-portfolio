@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DWIN'SFOOD BLOG</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="blog.css">
+</head>
+
+<body>
+
+<section id="header">
+
+    <a href="index.html">
+        <img src="img/logo.png/logo.png.svg" class="logo" alt="">
+    </a>
+
+    <div>
+        <ul id="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a class="active" href="blog.html">Blog</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+</section>
+
+
+<section id="blog-banner">
+
+    <h1>DWIN'SFOOD BLOG</h1>
+    <p>Latest Pinoy Food Stories & Recipes</p>
+
+</section>
+
+
+<section id="blog">
+
+    <div class="blog-box">
+
+        <div class="blog-img">
+            <img src="img/ulam/abobo.png" alt="">
+        </div>
+
+        <div class="blog-details">
+
+            <h4>Why Chicken Adobo is Every Filipino's Favorite</h4>
+
+            <p>
+                Chicken Adobo is one of the most famous Filipino dishes.
+                It is rich in flavor and easy to cook.
+            </p>
+
+            <button class="read-btn">Read More</button>
+
+        </div>
+
+    </div>
+
+
+    <div class="blog-box">
+
+        <div class="blog-img">
+            <img src="img/ulam/sigsig.png" alt="">
+        </div>
+
+        <div class="blog-details">
+
+            <h4>The Secret Behind Crispy Sisig</h4>
+
+            <p>
+                Sisig became famous because of its sizzling plate and spicy flavor.
+            </p>
+
+            <button class="read-btn">Read More</button>
+
+        </div>
+
+    </div>
+
+
+    <div class="blog-box">
+
+        <div class="blog-img">
+            <img src="img/ulam/sinigeng.png" alt="">
+        </div>
+
+        <div class="blog-details">
+
+            <h4>Perfect Sinigang for Rainy Days</h4>
+
+            <p>
+                Warm and sour Sinigang is perfect during cold weather.
+            </p>
+
+            <button class="read-btn">Read More</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div id="blogModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close">&times;</span>
+
+        <h2 id="blogTitle"></h2>
+
+        <p id="blogText"></p>
+
+    </div>
+
+</div>
+
+<script src="blog.js"></script>
+
+</body>
+</html>
