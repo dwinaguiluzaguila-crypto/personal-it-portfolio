@@ -261,3 +261,152 @@ body {
     }
 
 }
+
+
+/* MOBILE RESPONSIVE FIX */
+@media screen and (max-width: 600px) {
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    /* HEADER AND NAVIGATION */
+    #header {
+        width: 100%;
+        padding: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        box-sizing: border-box;
+    }
+
+    #header .logo {
+        max-width: 150px;
+        height: auto;
+    }
+
+    #navbar {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    #navbar li {
+        padding: 5px 7px;
+    }
+
+    #navbar li a {
+        font-size: 14px;
+    }
+
+    #navbar li a.active::after,
+    #navbar li a:hover::after {
+        left: 7px;
+        width: calc(100% - 14px);
+    }
+
+    /* ABOUT BANNER */
+    #about-banner {
+        width: 100%;
+        min-height: 150px;
+        height: auto;
+        padding: 25px 12px;
+        box-sizing: border-box;
+        background-position: center;
+        background-size: cover;
+    }
+
+    #about-banner h1 {
+        font-size: 30px;
+        line-height: 1.3;
+    }
+
+    #about-banner p {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    /* ABOUT IMAGE AND TEXT */
+    #about {
+        width: 100%;
+        flex-direction: column;
+        gap: 25px;
+        padding: 30px 16px;
+        box-sizing: border-box;
+    }
+
+    .about-img,
+    .about-details {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .about-img img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+    }
+
+    .about-details h2 {
+        font-size: 27px;
+        line-height: 1.4;
+        margin-bottom: 14px;
+    }
+
+    .about-details p {
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-wrap: break-word;
+    }
+
+    #learnBtn {
+        max-width: 100%;
+        min-height: 44px;
+        padding: 12px 22px;
+        font-size: 16px;
+    }
+
+    /* FEATURE CARDS */
+    #features {
+        width: 100%;
+        padding: 30px 16px;
+        gap: 18px;
+        box-sizing: border-box;
+    }
+
+    .feature-box {
+        width: 100%;
+        max-width: 400px;
+        padding: 22px 18px;
+        box-sizing: border-box;
+    }
+
+    .feature-box h3 {
+        font-size: 20px;
+        line-height: 1.4;
+    }
+
+    .feature-box p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    /* MODAL */
+    .modal-content {
+        width: calc(100% - 32px);
+        max-height: 80vh;
+        overflow-y: auto;
+        margin: 20vh auto 0;
+        padding: 24px 18px;
+        box-sizing: border-box;
+    }
+
+    .close {
+        right: 12px;
+        top: 6px;
+    }
+}
