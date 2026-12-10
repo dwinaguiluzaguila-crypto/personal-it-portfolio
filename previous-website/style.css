@@ -93,7 +93,8 @@ body {
 
 /* HOME PAGE */
 #hero {
-    background-image: url("img/pichome.png/a8bf9830-836d-4a7b-a992-16a714e2b884.png");
+    
+    background-image: url("img/pichome/a8bf9830-836d-4a7b-a992-16a714e2b884.png");
     background-size: cover;
     height: 90vh;
     width: 100%;
