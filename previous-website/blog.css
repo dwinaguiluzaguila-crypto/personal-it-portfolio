@@ -195,3 +195,169 @@ body {
     font-size:30px;
     cursor:pointer;
 }
+
+/* MOBILE RESPONSIVE DESIGN - BLOG PAGE */
+@media screen and (max-width: 600px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    /* Header and navigation */
+    #header {
+        padding: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    #navbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    #navbar li {
+        padding: 4px 6px;
+    }
+
+    #navbar li a {
+        font-size: 14px;
+    }
+
+    #navbar li a.active::after,
+    #navbar li a:hover::after {
+        left: 6px;
+        width: calc(100% - 12px);
+    }
+
+    /* Blog headings and text */
+    h1 {
+        font-size: 30px;
+        line-height: 1.3;
+    }
+
+    h2 {
+        font-size: 24px;
+        line-height: 1.4;
+    }
+
+    h3 {
+        font-size: 20px;
+        line-height: 1.4;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    /* Keep images within the screen */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Common blog content containers */
+    .blog-container,
+    .blog-box,
+    .blog-details,
+    #blog,
+    #blog-post {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Back to Portfolio bar */
+    .portfolio-bar {
+        width: 100%;
+        padding: 10px 12px;
+        box-sizing: border-box;
+    }
+
+    .back-to-portfolio {
+        font-size: 14px;
+        padding: 10px 12px;
+    }
+}
+
+/* FIX BLOG IMAGE SIZE ON MOBILE */
+@media screen and (max-width: 600px) {
+
+    .blog-box img,
+    .blog-container img,
+    #blog img,
+    #blog-post img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: 240px;
+        object-fit: cover;
+        object-position: center;
+        box-sizing: border-box;
+    }
+
+}
+
+/* FIX BLOG IMAGES ON MOBILE */
+@media screen and (max-width: 600px) {
+
+    #blog {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        padding: 20px 12px;
+        box-sizing: border-box;
+    }
+
+    #blog .blog-box {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 500px;
+        min-width: 0;
+        margin: 0 0 24px;
+        box-sizing: border-box;
+    }
+
+    #blog .blog-img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: 240px;
+        overflow: hidden;
+        box-sizing: border-box;
+    }
+
+    #blog .blog-img img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    #blog .blog-details {
+        width: 100%;
+        padding: 16px 4px;
+        box-sizing: border-box;
+    }
+
+    #blog .blog-details h4 {
+        font-size: 19px;
+        line-height: 1.5;
+    }
+
+    #blog .blog-details p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+}
