@@ -1,13 +1,29 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>My IT Portfolio</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Dwin Aguiluz Aguila's IT portfolio showcasing web development projects and technical skills.">
+
+  <title>Dwin Aguiluz Aguila | Creative Developer</title>
 
   <style>
-    /* 1. Basic website settings */
+    /* 1. Global settings */
+    :root {
+      --white: #ffffff;
+      --black: #17191d;
+      --blue: #8dbcf4;
+      --blue-dark: #427fc1;
+      --blue-light: #eff6ff;
+      --muted: #626b78;
+      --border: #e4e9f0;
+      --panel: #f8fafc;
+      --shadow: 0 15px 40px rgba(23, 25, 29, 0.07);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -16,21 +32,21 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #0b1120;
-      color: #f1f5f9;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--white);
+      color: var(--black);
       line-height: 1.7;
-    }
-
-    :root {
-      --green: #4ade80;
-      --panel: #111c2e;
-      --muted: #a6b2c5;
+      overflow-x: hidden;
     }
 
     a {
-      color: var(--green);
+      color: var(--blue-dark);
       text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--blue-dark);
+      outline-offset: 4px;
     }
 
     .container {
@@ -38,10 +54,12 @@
       margin: auto;
     }
 
-    /* 2. Navigation bar */
+    /* 2. Navigation */
     header {
-      background: #0b1120;
-      border-bottom: 1px solid #263449;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 10;
@@ -56,131 +74,243 @@
     }
 
     .logo {
-      font-size: 1.4rem;
-      font-weight: bold;
+      color: var(--black);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -1px;
     }
 
     .logo span {
-      color: var(--green);
+      color: var(--blue-dark);
     }
 
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 22px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
-      color: #dbe4f0;
+      color: var(--muted);
       font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.25s ease;
     }
 
     .nav-links a:hover {
-      color: var(--green);
+      color: var(--blue-dark);
     }
 
-    /* 3. Introduction section */
+    /* 3. Hero / Introduction */
     section {
-      padding: 80px 0;
+      padding: 90px 0;
       scroll-margin-top: 75px;
     }
 
     .hero {
-      min-height: 450px;
+      min-height: 590px;
       display: flex;
       align-items: center;
+      text-align: center;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(
+          ellipse at 50% 35%,
+          rgba(141, 188, 244, 0.16),
+          transparent 58%
+        );
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Floating decorative shapes */
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 50%;
+      border: 1px solid rgba(66, 127, 193, 0.18);
+    }
+
+    .hero::before {
+      width: 210px;
+      height: 210px;
+      top: 12%;
+      left: 7%;
+      background: rgba(141, 188, 244, 0.10);
+      box-shadow: 0 0 70px rgba(141, 188, 244, 0.10);
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .hero::after {
+      width: 135px;
+      height: 135px;
+      right: 9%;
+      bottom: 12%;
+      background: rgba(141, 188, 244, 0.13);
+      animation: float 9s ease-in-out infinite reverse;
     }
 
     .eyebrow {
-      color: var(--green);
-      font-weight: bold;
-      letter-spacing: 2px;
-      font-size: 0.8rem;
+      color: var(--blue-dark);
+      font-weight: 800;
+      letter-spacing: 3px;
+      font-size: 0.78rem;
+      animation: fadeUp 0.8s ease both;
     }
 
     h1 {
-      font-size: clamp(2.5rem, 7vw, 4.5rem);
-      line-height: 1.15;
-      margin: 16px 0;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      line-height: 1.12;
+      letter-spacing: -3px;
+      margin: 20px 0;
+      animation: fadeUp 0.8s 0.12s ease both;
     }
 
     h1 span {
-      color: var(--green);
+      color: var(--blue-dark);
+      display: inline-block;
     }
 
     .intro {
-      max-width: 620px;
+      max-width: 650px;
       color: var(--muted);
-      margin-bottom: 24px;
+      margin: 0 auto 30px;
+      font-size: 1.05rem;
+      animation: fadeUp 0.8s 0.24s ease both;
     }
 
+    .hero-actions {
+      animation: fadeUp 0.8s 0.36s ease both;
+    }
+
+    /* 4. Buttons */
     .button {
-      display: inline-block;
-      background: var(--green);
-      color: #07120c;
-      padding: 11px 20px;
-      border-radius: 6px;
-      font-weight: bold;
-      margin-right: 12px;
-      margin-bottom: 10px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      background: var(--black);
+      color: var(--white);
+      padding: 12px 22px;
+      border: 1px solid var(--black);
+      border-radius: 8px;
+      font-weight: 700;
+      margin: 5px;
+      transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
     }
 
     .button:hover {
-      background: #86efac;
+      transform: translateY(-3px);
+      background: var(--blue-dark);
+      border-color: var(--blue-dark);
+      box-shadow: 0 8px 22px rgba(66, 127, 193, 0.22);
     }
 
     .secondary {
-      border: 1px solid #42516a;
-      color: #f1f5f9;
-      background: transparent;
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--border);
     }
 
-    /* 4. Section headings */
+    .secondary:hover {
+      color: var(--white);
+    }
+
+    /* 5. Section headings */
     .section-title {
-      font-size: 2rem;
-      margin-bottom: 10px;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      line-height: 1.25;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
     }
 
     .section-description {
       color: var(--muted);
-      margin-bottom: 28px;
+      margin-bottom: 30px;
+      max-width: 650px;
     }
 
-    /* 5. Project cards */
+    /* 6. Projects */
+    #projects {
+      background: var(--panel);
+    }
+
     .projects {
       display: grid;
       grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-      gap: 20px;
+        repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 22px;
     }
 
     .card {
-      background: var(--panel);
-      border: 1px solid #263449;
-      border-radius: 12px;
-      padding: 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      box-shadow: 0 4px 15px rgba(23, 25, 29, 0.025);
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+      border-color: var(--blue);
     }
 
     .card h3 {
-      margin-bottom: 10px;
+      font-size: 1.2rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
     }
 
     .card p {
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 13px;
+      overflow-wrap: anywhere;
     }
 
-    .status {
+    .card p strong {
+      color: var(--black);
+    }
+
+    .card .button {
+      margin: auto 0 0;
+    }
+
+    .status,
+    .badge {
       display: inline-block;
-      font-size: 0.78rem;
-      color: var(--green);
-      border: 1px solid #286344;
-      border-radius: 20px;
-      padding: 3px 10px;
-      margin-bottom: 14px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: var(--blue-light);
+      border: 1px solid #d6e8fc;
+      border-radius: 30px;
+      padding: 4px 12px;
+      margin-bottom: 15px;
     }
 
-    /* 6. Skills */
+    /* 7. Skills */
     .skills {
       display: flex;
       flex-wrap: wrap;
@@ -188,58 +318,319 @@
     }
 
     .skill {
-      background: var(--panel);
-      border: 1px solid #2c4055;
-      border-radius: 7px;
-      padding: 10px 15px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-weight: 600;
+      transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
     }
 
-    /* 7. Education and contact */
+    .skill:hover {
+      transform: translateY(-3px);
+      background: var(--blue-light);
+      border-color: var(--blue);
+    }
+
+    /* 8. Education and contact */
     .info-box {
       background: var(--panel);
-      border: 1px solid #263449;
-      padding: 24px;
-      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 16px;
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .info-box:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
     }
 
     .info-box p {
       color: var(--muted);
-      margin-top: 8px;
+      margin-top: 10px;
+      overflow-wrap: anywhere;
     }
 
-    /* 8. Footer */
+    .info-box a {
+      overflow-wrap: anywhere;
+    }
+
+    /* 9. Footer */
     footer {
-      border-top: 1px solid #263449;
+      border-top: 1px solid var(--border);
       text-align: center;
-      padding: 24px 0;
+      padding: 26px 0;
       color: var(--muted);
       font-size: 0.9rem;
     }
 
-    /* 9. Mobile layout */
+    /* 10. Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 11. Entrance and floating animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-18px) rotate(8deg);
+      }
+    }
+
+
+/* Extra interactive features */
+
+html {
+  scroll-padding-top: 90px;
+}
+
+/* Page reading progress */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--blue-dark);
+  z-index: 1000;
+  transition: width 0.08s linear;
+}
+
+/* Typing subtitle */
+.typing-line {
+  min-height: 34px;
+  margin: -5px auto 18px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+#typing-text {
+  color: var(--blue-dark);
+}
+
+.typing-cursor {
+  color: var(--blue-dark);
+  animation: blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to { visibility: hidden; }
+}
+
+/* Project filter buttons */
+.project-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 30px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 9px 19px;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.card[hidden] {
+  display: none;
+}
+
+.card {
+  animation: cardAppear 0.45s ease both;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Active navigation link */
+.nav-links a.active {
+  color: var(--blue-dark);
+  position: relative;
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--blue);
+}
+
+/* Floating back-to-top button */
+#back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--black);
+  color: white;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(23, 25, 29, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+  z-index: 20;
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  background: var(--blue-dark);
+  transform: translateY(-4px);
+}
+
+@media (max-width: 650px) {
+  .typing-line {
+    font-size: 0.95rem;
+  }
+
+  #back-to-top {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+
+    /* 12. Mobile layout */
     @media (max-width: 650px) {
       nav {
         padding: 16px 0;
-        align-items: flex-start;
+        align-items: center;
         flex-direction: column;
+        gap: 12px;
       }
 
       .nav-links {
-        gap: 12px 18px;
+        justify-content: center;
+        gap: 10px 17px;
+      }
+
+      .nav-links a {
+        font-size: 0.85rem;
       }
 
       section {
-        padding: 55px 0;
+        padding: 62px 0;
       }
 
       .hero {
-        min-height: 380px;
+        min-height: 530px;
+      }
+
+      h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .intro {
+        font-size: 0.98rem;
+      }
+
+      .hero::before {
+        width: 120px;
+        height: 120px;
+        top: 7%;
+        left: -25px;
+      }
+
+      .hero::after {
+        width: 90px;
+        height: 90px;
+        right: -15px;
+        bottom: 7%;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .info-box {
+        padding: 22px;
+      }
+    }
+
+    /* 13. Accessibility: respect reduced-motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
       }
     }
   </style>
 </head>
 
 <body>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- Navigation -->
   <header>
@@ -263,9 +654,13 @@
       <div class="container">
         <p class="eyebrow">BSIT STUDENT · ASPIRING IT PROFESSIONAL</p>
 
-        <h1>Hello, I'm<br>
+        <h1>
+          Hello, I'm<br>
           <span>Dwin Aguiluz Aguila</span>
         </h1>
+        <p class="typing-line">
+          I'm a <span id="typing-text">Aspiring IT Professional</span><span class="typing-cursor">|</span>
+        </p>
 
         <p class="intro">
           I'm an Information Technology student learning how to
@@ -274,59 +669,64 @@
           projects that I develop along the way.
         </p>
 
-        <a href="#projects" class="button">Explore My Projects</a>
-        <a href="#contact" class="button secondary">Contact Me</a>
+        <div class="hero-actions">
+          <a href="#projects" class="button">Explore My Projects ↗</a>
+          <a href="#contact" class="button secondary">Contact Me</a>
+        </div>
       </div>
     </section>
 
     <!-- Projects -->
     <section id="projects">
-      <div class="container">
-        <h2 class="section-title">My Projects</h2>
+      <div class="container reveal">
+        <h2 class="section-title">My Projects<span style="color: var(--blue-dark)">.</span></h2>
 
         <p class="section-description">
           A collection of projects I am building to improve
           my IT and programming skills.
         </p>
+        <div class="project-filters" aria-label="Filter projects">
+          <button class="filter-btn active" type="button"
+                  data-filter="all" aria-pressed="true">All Projects</button>
+          <button class="filter-btn" type="button"
+                  data-filter="website" aria-pressed="false">Websites</button>
+          <button class="filter-btn" type="button"
+                  data-filter="app" aria-pressed="false">Applications</button>
+        </div>
 
         <div class="projects">
 
-          
-          
-          <article class="card">
-            <span class="status">Completed</span>
+          <article class="card" data-category="website">
+            <span class="badge">Completed</span>
             <h3>Dwin'sFood Restaurant Website</h3>
             <p><strong>Goal:</strong> Create a restaurant website where customers can explore the restaurant, browse the food menu, and learn more about the available dishes.</p>
             <p><strong>Features:</strong> Homepage, food menu, about page, blog, and contact page.</p>
             <p><strong>Tech Stack:</strong> HTML, CSS, JavaScript</p>
+            <p><strong>My role:</strong> Designed and developed the website.</p>
             <a href="previous-website/index.html" class="button">
-                Open Project
+              Open Project ↗
             </a>
           </article>
 
-
-
-          
-          <article class="card">
+         <article class="card" data-category="app">
             <span class="status">Completed</span>
             <h3>Student Task Tracker</h3>
             <p>
-                A task management web app that helps students organize
-                schoolwork and track their progress.
+              A task management web app that helps students organize
+              schoolwork and track their progress.
             </p>
             <p><strong>Technologies:</strong> HTML, CSS, JavaScript</p>
             <p>
-                <strong>Features:</strong> Add tasks, mark tasks complete,
-                filter tasks, delete tasks, and save tasks in the browser.
+              <strong>Features:</strong> Add tasks, mark tasks complete,
+              filter tasks, delete tasks, and save tasks in the browser.
             </p>
             <p><strong>My role:</strong> Designed and developed the app.</p>
             <a href="student-task-tracker/index.html" class="button">
-                Open Project
+              Open Project ↗
             </a>
           </article>
 
-
-          <article class="card">
+          <article class="card" data-category="app">
             <span class="status">Completed</span>
             <h3>Simple Calculator</h3>
             <p>
@@ -334,9 +734,9 @@
               performs basic mathematical operations.
             </p>
             <p><strong>Planned stack:</strong> HTML, CSS, JavaScript</p>
-            <p><strong>My role:</strong> To be developed</p>
+            <p><strong>My role:</strong> Designed and developed the app.</p>
             <a href="simple-calculator/index.html" class="button">
-                Open Project
+              Open Project ↗
             </a>
           </article>
 
@@ -346,7 +746,7 @@
 
     <!-- Skills -->
     <section id="skills">
-      <div class="container">
+      <div class="container reveal">
         <h2 class="section-title">Technical Skills</h2>
 
         <p class="section-description">
@@ -365,7 +765,7 @@
 
     <!-- Education -->
     <section id="education">
-      <div class="container">
+      <div class="container reveal">
         <h2 class="section-title">Education & Credentials</h2>
 
         <div class="info-box">
@@ -381,7 +781,7 @@
 
     <!-- Contact -->
     <section id="contact">
-      <div class="container">
+      <div class="container reveal">
         <h2 class="section-title">Let's Connect</h2>
 
         <div class="info-box">
@@ -401,7 +801,7 @@
             GitHub:
             <a href="https://github.com/dwinaguiluzaguila-crypto"
                target="_blank" rel="noopener noreferrer">
-              Visit my GitHub profile
+              Visit my GitHub profile ↗
             </a>
           </p>
         </div>
@@ -415,6 +815,186 @@
       <p>© 2026 Dwin Aguiluz Aguila · Built with HTML and CSS</p>
     </div>
   </footer>
+
+<button id="back-to-top" type="button"
+        aria-label="Back to top" title="Back to top">↑</button>
+
+  <!-- Scroll reveal animation -->
+  <script>
+    
+/* 1. Scroll reveal */
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  revealElements.forEach((element) => {
+    revealObserver.observe(element);
+  });
+} else {
+  revealElements.forEach((element) => {
+    element.classList.add("visible");
+  });
+}
+
+/* 2. Animated typing text */
+const typingElement = document.getElementById("typing-text");
+const reduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+const roles = [
+  "Aspiring IT Professional",
+  "Web Developer in Progress",
+  "Creative Problem Solver"
+];
+
+if (typingElement && !reduceMotion) {
+  let roleIndex = 0;
+  let characterIndex = roles[0].length;
+  let deleting = true;
+
+  function typeRole() {
+    const currentRole = roles[roleIndex];
+
+    if (deleting) {
+      characterIndex--;
+      typingElement.textContent =
+        currentRole.substring(0, characterIndex);
+    } else {
+      characterIndex++;
+      typingElement.textContent =
+        currentRole.substring(0, characterIndex);
+    }
+
+    let delay = deleting ? 45 : 85;
+
+    if (deleting && characterIndex === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      delay = 350;
+    } else if (!deleting &&
+               characterIndex === roles[roleIndex].length) {
+      deleting = true;
+      delay = 1500;
+    }
+
+    window.setTimeout(typeRole, delay);
+  }
+
+  window.setTimeout(typeRole, 1600);
+}
+
+/* 3. Project filters */
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(
+  "#projects .card[data-category]"
+);
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const selectedFilter = button.dataset.filter;
+
+    filterButtons.forEach((item) => {
+      const isActive = item === button;
+      item.classList.toggle("active", isActive);
+      item.setAttribute("aria-pressed", String(isActive));
+    });
+
+    projectCards.forEach((card) => {
+      const matches =
+        selectedFilter === "all" ||
+        card.dataset.category === selectedFilter;
+
+      card.hidden = !matches;
+
+      if (matches) {
+        card.style.animation = "none";
+        void card.offsetWidth;
+        card.style.animation = "";
+      }
+    });
+  });
+});
+
+/* 4. Scroll progress and back-to-top */
+const progressBar = document.getElementById("scroll-progress");
+const topButton = document.getElementById("back-to-top");
+
+function updateScrollFeatures() {
+  const scrollableHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = scrollableHeight > 0
+    ? (window.scrollY / scrollableHeight) * 100
+    : 0;
+
+  progressBar.style.width = `${progress}%`;
+  topButton.classList.toggle("visible", window.scrollY > 350);
+}
+
+window.addEventListener("scroll", updateScrollFeatures, {
+  passive: true
+});
+
+updateScrollFeatures();
+
+topButton.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: reduceMotion ? "auto" : "smooth"
+  });
+});
+
+/* 5. Highlight the section in the navigation */
+const pageSections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(
+  ".nav-links a[href^='#']"
+);
+
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => {
+            const isActive =
+              link.getAttribute("href") === `#${entry.target.id}`;
+
+            link.classList.toggle("active", isActive);
+
+            if (isActive) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        }
+      });
+    },
+    {
+      rootMargin: "-20% 0px -60% 0px"
+    }
+  );
+
+  pageSections.forEach((section) => {
+    sectionObserver.observe(section);
+  });
+}
+
+    
+  </script>
+  
 
 </body>
 </html>
